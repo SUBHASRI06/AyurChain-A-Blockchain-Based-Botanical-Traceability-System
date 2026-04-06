@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyurChain</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.6.0/dist/web3.min.js"></script>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-leaf">🌿</div>
+                <div>
+                    <div class="brand-name">AyurChain</div>
+                    <div class="brand-sub">Botanical Traceability on Blockchain</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div id="role-badge" class="role-badge">Detecting role...</div>
+                <div id="status-bar" class="status-bar">⏳ Connecting...</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <!-- ══ FARMER CARD ══ -->
+        <section class="card card-farmer">
+            <div class="card-icon">🌱</div>
+            <h2>Farmer</h2>
+            <p class="card-desc">Register a new herb harvest on the blockchain. Each submission creates a unique Batch ID.</p>
+
+            <div class="form-group">
+                <label>Herb Name</label>
+                <input id="name" type="text" placeholder="e.g. Turmeric, Ashwagandha">
+            </div>
+            <div class="form-group">
+                <label>Harvest Location</label>
+                <input id="loc" type="text" placeholder="e.g. Coimbatore, Tamil Nadu">
+            </div>
+            <button id="harvest-btn" class="btn btn-farmer" onclick="App.harvest()">Create Batch</button>
+            <div id="harvest-msg" class="inline-msg"></div>
+        </section>
+
+        <!-- ══ LAB CARD ══ -->
+        <!-- Only shown if connected wallet == lab address -->
+        <section class="card card-lab" id="lab-panel" style="display:none">
+            <div class="card-icon">🔬</div>
+            <h2>Lab Verification</h2>
+            <p class="card-desc">Enter lab results for a batch. Only the authorized lab wallet can do this.</p>
+
+            <div class="form-group">
+                <label>Batch ID</label>
+                <input id="batchId" type="number" placeholder="e.g. 1">
+            </div>
+            <div class="form-group">
+                <label>Lab Result</label>
+                <input id="purity" type="text" placeholder="e.g. Curcumin 95% | Pass">
+            </div>
+            <button id="verify-btn" class="btn btn-lab" onclick="App.verify()">Verify Batch</button>
+            <div id="verify-msg" class="inline-msg"></div>
+        </section>
+
+        <!-- Shown when wallet is NOT the lab -->
+        <section class="card card-notice" id="lab-notice" style="display:none">
+            <div class="card-icon">🔒</div>
+            <h2>Lab Panel</h2>
+            <p class="card-desc">This panel is only visible to the authorized lab wallet. Switch to the lab wallet in MetaMask to access it.</p>
+            <div class="notice-box">
+                Switch your MetaMask account to the wallet that deployed the contract (the lab wallet).
+            </div>
+        </section>
+
+        <!-- ══ CONSUMER CARD ══ -->
+        <section class="card card-consumer full-width">
+            <div class="card-icon">📦</div>
+            <h2>Verify a Product</h2>
+            <p class="card-desc">Enter the Batch ID from the product label to see its complete journey — from farm to you.</p>
+
+            <div class="check-row">
+                <input id="checkId" type="number" placeholder="Enter Batch ID">
+                <button id="check-btn" class="btn btn-consumer" onclick="App.check()">Check Batch</button>
+            </div>
+
+            <div id="result-display"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>AyurChain · Built on Ethereum Sepolia Testnet · <a href="https://sepolia.etherscan.io/" target="_blank">View on Etherscan ↗</a></p>
+    </footer>
+
+<script src="app.js"></script>
+</body>
+</html>
